@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 import threading
+import webbrowser
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 
@@ -13,6 +14,8 @@ from converter import ConvertError, Options
 from i18n import LANGS, Translator, enable_dpi_awareness, ui_scale
 
 APP_VERSION = "1.0.0"
+AUTHOR = "kztdayo"
+AUTHOR_URL = "https://github.com/kztdayo/MIDI-to-NBS"
 ERROR_COLOR = "#c00000"
 
 STRINGS = {
@@ -63,6 +66,7 @@ STRINGS = {
         "all_files": "すべてのファイル",
         "menu_lang": "言語",
         "menu_help": "ヘルプ",
+        "menu_author": "作者: {name}（GitHub を開く）",
         "menu_about": "Midi2Nbs について",
         "about_msg": ("Midi2Nbs V{version}\n\n"
                       "標準 MIDI ファイル（.mid）を Open Note Block Studio v5 形式（.nbs）に変換します。\n"
@@ -115,6 +119,7 @@ STRINGS = {
         "all_files": "All files",
         "menu_lang": "Language",
         "menu_help": "Help",
+        "menu_author": "Author: {name} (open GitHub)",
         "menu_about": "About Midi2Nbs",
         "about_msg": ("Midi2Nbs V{version}\n\n"
                       "Converts standard MIDI files (.mid) to Open Note Block Studio v5 (.nbs).\n"
@@ -186,6 +191,9 @@ class App(tk.Tk):
                                  command=lambda c=code: self.change_lang(c))
         menu.add_cascade(label=tr("menu_lang"), menu=lang)
         helpm = tk.Menu(menu, tearoff=False)
+        helpm.add_command(label=tr("menu_author", name=AUTHOR),
+                          command=lambda: webbrowser.open(AUTHOR_URL))
+        helpm.add_separator()
         helpm.add_command(label=tr("menu_about"), command=self.show_about)
         menu.add_cascade(label=tr("menu_help"), menu=helpm)
         self.config(menu=menu)
