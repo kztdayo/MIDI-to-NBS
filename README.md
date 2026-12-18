@@ -5,6 +5,10 @@ Minecraftのノートブロック再生（ノートボット）や Note Block St
 
 GitHub: <https://github.com/kztdayo/MIDI-to-NBS>
 
+<img width="612" height="772" alt="image" src="https://github.com/user-attachments/assets/089b2609-9b19-4088-aada-d395036b4d64" />
+
+[![ダウンロード数](https://img.shields.io/github/downloads/kztdayo/MIDI-to-NBS/total?label=Downloads)](https://github.com/kztdayo/MIDI-to-NBS/releases)
+
 ## 機能
 
 * MIDIの音符開始（Note On）をNBSのノートに変換
